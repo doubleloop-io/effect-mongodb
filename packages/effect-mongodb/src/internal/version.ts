@@ -1,4 +1,4 @@
-let moduleVersion = "0.7.3"
+let moduleVersion = "0.7.4"
 
 export const getCurrentVersion = () => moduleVersion
 

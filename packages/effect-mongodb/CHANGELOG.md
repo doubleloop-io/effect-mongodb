@@ -1,5 +1,11 @@
 # effect-mongodb
 
+## 0.7.4
+
+### Patch Changes
+
+- [`901ebaa`](https://github.com/doubleloop-io/effect-mongodb/commit/901ebaa47923934ab7e7fa42d3565cdf6db2703a) Thanks @VenomAV! - Allow `mongodb` 7 as peer dependency, to let consumers upgrade to 7.8.0 or later and fix CVE-2026-126837
+
 ## 0.7.3
 
 ### Patch Changes
