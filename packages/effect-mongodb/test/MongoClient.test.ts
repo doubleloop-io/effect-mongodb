@@ -17,7 +17,7 @@ describe("MongoClient", () => {
 
   test("connect error", async () => {
     const result = await F.pipe(
-      MongoClient.connect("mongodb://user:pwd@wrongurlforsure.local:27017", {
+      MongoClient.connect("mongodb://user:pwd@wrongurlforsure.invalid:27017", {
         directConnection: true,
         serverSelectionTimeoutMS: 200
       }),
@@ -29,13 +29,13 @@ describe("MongoClient", () => {
     expect(result.message).not.toContain("user")
     expect(result.message).not.toContain("pwd")
     assertInstanceOf(result.source, MongoError.ClientErrorSource)
-    expect(result.source.hosts).toEqual(["wrongurlforsure.local:27017"])
+    expect(result.source.hosts).toEqual(["wrongurlforsure.invalid:27017"])
   })
 
   test("connect error with multiple hosts in connection string", async () => {
     const result = await F.pipe(
       MongoClient.connect(
-        "mongodb://user:pwd@db1.example.local:27017,db2.example.local:2500/?replicaSet=test&connectTimeoutMS=300000",
+        "mongodb://user:pwd@db1.example.invalid:27017,db2.example.invalid:2500/?replicaSet=test&connectTimeoutMS=300000",
         {
           serverSelectionTimeoutMS: 200
         }
@@ -48,6 +48,6 @@ describe("MongoClient", () => {
     expect(result.message).not.toContain("user")
     expect(result.message).not.toContain("pwd")
     assertInstanceOf(result.source, MongoError.ClientErrorSource)
-    expect(result.source.hosts).toEqual(["db1.example.local:27017", "db2.example.local:2500"])
+    expect(result.source.hosts).toEqual(["db1.example.invalid:27017", "db2.example.invalid:2500"])
   })
 })
